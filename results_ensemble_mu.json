@@ -1,0 +1,33 @@
+{
+  "model": "ensemble_mu",
+  "definition": "(Ridge + log-count set attention) / 2",
+  "clones": 546,
+  "treatments": [
+    "Dabrafenib",
+    "Trametinib",
+    "CoCl2",
+    "Acid",
+    "Cisplatin",
+    "Doxorubicin"
+  ],
+  "spearman_ensemble_mu_mean": 0.5211743812920887,
+  "spearman_ensemble_mu_per_treatment": [
+    0.47,
+    0.428,
+    0.545,
+    0.708,
+    0.431,
+    0.546
+  ],
+  "auroc_ensemble_mu_within_clone_mean": 0.7887478538140791,
+  "auroc_ensemble_mu_folds": [
+    0.8038,
+    0.7927,
+    0.7736,
+    0.7866,
+    0.7872
+  ],
+  "auroc_ensemble_mu_n_evaluable": 453,
+  "auroc_ensemble_mu_pooled": 0.7988722085349692,
+  "minutes": 1.4
+}
