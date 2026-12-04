@@ -1,67 +1,7 @@
 """
-Attention Model - Clone-level prediction using cell-level features
 
-1. Import required libraries and data
-   - Import NumPy and PyTorch.
-   - Import neural network components.
-   - Load model hyperparameters from the configuration file.
-   - Load cell-level PCA features, masks, clone sizes,
-     cross-validation folds and treated cell counts.
-
-2. Build the attention model (SetAttnLog)
-   - Define a neural network that processes cells within each clone.
-   - Initialize a learnable bias for each treatment.
-   - Apply dropout, linear transformation and layer normalization
-     to the cell-level features.
-   - Use Transformer encoder layers to learn relationships
-     between cells within a clone.
-   - Apply attention pooling to combine cell-level information
-     into a single clone-level representation.
-   - Create separate prediction heads for each treatment.
-   - Combine predictions with log-transformed clone size.
-
-3. Define the ranking loss
-   - Compare predicted values between pairs of clones.
-   - Identify clone pairs based on their actual treated cell counts.
-   - Encourage the model to preserve the correct ranking of clones.
-   - Calculate the average ranking loss across treatments.
-
-4. Apply cell dropout
-   - Randomly mask some cells during training.
-   - Prevent the model from relying too heavily on a small
-     number of cells.
-   - Ensure that every clone retains at least one available cell.
-
-5. Standardize cell-level features
-   - Calculate feature standard deviations using training clones only.
-   - Scale training and testing cell features using the same values.
-   - Apply the cell mask to ignore padded positions.
-
-6. Train the attention model and make predictions
-   - Estimate initial treatment-specific biases.
-   - Train multiple models using different random seeds.
-   - Split training clones into training and validation sets.
-   - Initialize the attention model and AdamW optimizer.
-   - Apply log transformation to treated cell counts.
-   - Train using mean squared error loss and optional ranking loss.
-   - Apply gradient clipping to stabilize training.
-   - Evaluate performance on validation clones.
-   - Use early stopping to prevent overfitting.
-   - Restore the best model weights.
-   - Predict treated cell counts for testing clones.
-   - Average predictions across multiple random seeds.
-
-7. Perform cross-validation
-   - Iterate through the cross-validation folds.
-   - Standardize cell-level features separately for each fold.
-   - Prepare cell masks and clone sizes for training and testing.
-   - Train the attention model and generate predictions.
-   - Store predictions for all testing clones.
-   - Return the final cross-validation predictions.
-
-
-Function descriptions
----------------------
+Functions
+---------
 
 SetAttnLog
    - Defines the attention based neural network.
